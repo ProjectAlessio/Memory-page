@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoriale</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tangerine&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Reset di base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Corpo pagina ===== */
+body {
+  font-family: 'Tangerine', serif;
+  background-color: #ffffff;
+  color: #000000;
+  line-height: 1.6;
+}
+
+/* ===== Prepagina dissolvenza ===== */
+#prepage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 4em;
+  color: #007f5f; /* verde smeraldo */
+  z-index: 1000;
+  opacity: 1;
+  transition: opacity 2s ease;
+}
+
+/* ===== Hero ===== */
+.hero {
+  text-align: center;
+  padding: 80px 20px 40px 20px;
+}
+
+.hero img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #007f5f; /* verde smeraldo */
+  box-shadow: 0 0 20px rgba(0,127,95,0.3);
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3em;
+  margin: 20px 0 10px 0;
+  color: #007f5f;
+}
+
+.hero h2 {
+  font-family: 'Tangerine', serif;
+  font-size: 1.8em;
+  color: #000000;
+  margin-bottom: 10px;
+}
+
+.hero .dates {
+  font-size: 1.2em;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* ===== Frase dedicata ===== */
+.quote {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8em;
+  color: #007f5f;
+  opacity: 0;
+  animation: fadeIn 3s forwards;
+  margin-bottom: 40px;
+}
+
+/* ===== Linea divisoria con rombo ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.divider-line {
+  height: 2px;
+  flex-grow: 1;
+  background-color: #007f5f;
+  position: relative;
+}
+
+.divider-line:before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background-color: #007f5f;
+  transform: rotate(45deg);
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  margin-left: -10px;
+}
+
+/* ===== Biografia ===== */
+.biography {
+  max-width: 800px;
+  margin: 0 auto 60px auto;
+  font-size: 1.6em;
+  color: #000000;
+  padding: 0 20px;
+  text-align: justify;
+}
+
+/* ===== Timeline verticale ===== */
+.timeline {
+  max-width: 800px;
+  margin: 0 auto 60px auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: #007f5f;
+  border-radius: 2px;
+}
+
+.timeline-event {
+  position: relative;
+  width: 50%;
+  padding: 20px 40px;
+  box-sizing: border-box;
+}
+
+.timeline-event.left {
+  left: 0;
+  text-align: right;
+}
+
+.timeline-event.right {
+  left: 50%;
+  text-align: left;
+}
+
+.timeline-event .circle {
+  position: absolute;
+  top: 20px;
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  border: 3px solid #007f5f;
+  border-radius: 50%;
+  left: -15px;
+}
+
+.timeline-event.right .circle {
+  left: auto;
+  right: -15px;
+}
+
+.timeline-event img {
+  width: 100%;
+  max-width: 250px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.timeline-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 90%;
+  max-height: 80%;
+  background: #fff;
+  border: 2px solid #007f5f;
+  padding: 15px;
+  border-radius: 10px;
+  z-index: 500;
+  overflow: auto;
+  box-shadow: 0 0 15px rgba(0,127,95,0.3);
+}
+
+.timeline-popup img {
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 1px solid #007f5f;
+  font-size: 0.9em;
+  color: #555;
+}
+
+footer img {
+  height: 40px;
+  margin-top: 10px;
+}
+
+/* ===== Dissolvenza Quote ===== */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 768px) {
+  .timeline-event {
+    width: 100%;
+    padding: 20px 20px 20px 60px;
+  }
+  .timeline-event.left, .timeline-event.right {
+    left: 0;
+    text-align: left;
+  }
+  .timeline-event .circle {
+    left: -15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Prepagina ===== -->
+<div id="prepage">Alla memoria di…</div>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <img src="profilo.jpg" alt="Foto della persona">
+  <h1>Giulia Rossi</h1>
+  <h2>Soprannome</h2>
+  <div class="dates">1980 - 2023</div>
+  <div class="quote">“La tua luce vive nei nostri cuori.”</div>
+</section>
+
+<!-- ===== Linea divisoria ===== -->
+<div class="divider">
+  <div class="divider-line"></div>
+</div>
+
+<!-- ===== Biografia ===== -->
+<section class="biography">
+  <p>Giulia Rossi è stata una persona meravigliosa che ha toccato la vita di tutti noi. Amava la natura, la musica e la compagnia dei suoi amici più cari. La sua gentilezza e il suo sorriso rimarranno per sempre nei nostri ricordi.</p>
+</section>
+
+<!-- ===== Linea divisoria ===== -->
+<div class="divider">
+  <div class="divider-line"></div>
+</div>
+
+<!-- ===== Timeline verticale ===== -->
+<section class="timeline">
+  <div class="timeline-event left" data-img="evento1.jpg" data-desc="Descrizione evento 1">
+    <div class="circle"></div>
+    <img src="evento1.jpg" alt="Evento 1">
+    <p>Data: 2000 - Laurea</p>
+  </div>
+  <div class="timeline-event right" data-img="evento2.jpg" data-desc="Descrizione evento 2">
+    <div class="circle"></div>
+    <img src="evento2.jpg" alt="Evento 2">
+    <p>Data: 2005 - Matrimonio</p>
+  </div>
+  <div class="timeline-event left" data-img="evento3.jpg" data-desc="Descrizione evento 3">
+    <div class="circle"></div>
+    <img src="evento3.jpg" alt="Evento 3">
+    <p>Data: 2010 - Primo viaggio importante</p>
+  </div>
+  <div class="timeline-event right" data-img="evento4.jpg" data-desc="Descrizione evento 4">
+    <div class="circle"></div>
+    <img src="evento4.jpg" alt="Evento 4">
+    <p>Data: 2020 - Realizzazione sogno</p>
+  </div>
+</section>
+
+<!-- ===== Timeline Popup ===== -->
+<div class="timeline-popup" id="timelinePopup">
+  <img src="" alt="Evento">
+  <p></p>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <p>Pagina memoriale • creata da [Nome Azienda]</p>
+  <img src="logo.png" alt="Logo Azienda">
+</footer>
+
+<!-- ===== Musica di sottofondo ===== -->
+<audio id="bgMusic" src="musica.mp3" autoplay loop></audio>
+
+<script>
+/* ===== Prepagina dissolvenza ===== */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const pre = document.getElementById('prepage');
+    pre.style.opacity = '0';
+    setTimeout(() => { pre.style.display = 'none'; }, 2000);
+  }, 1500);
+});
+
+/* ===== Timeline popup ===== */
+const events = document.querySelectorAll('.timeline-event');
+const popup = document.getElementById('timelinePopup');
+
+events.forEach(e => {
+  e.addEventListener('click', () => {
+    popup.querySelector('img').src = e.dataset.img;
+    popup.querySelector('p').textContent = e.dataset.desc;
+    popup.style.display = 'block';
+  });
+});
+
+popup.addEventListener('click', () => {
+  popup.style.display = 'none';
+});
+</script>
+
+</body>
+</html>
